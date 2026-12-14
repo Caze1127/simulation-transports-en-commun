@@ -1,0 +1,25 @@
+Compilation des sources : réussie (JDK 21)
+Programme Simple.java : exécution réussie
+
+Sortie :
+[arret:1, assis:0, debout:0]
+[arret:2, assis:1, debout:1]
+Kaylee assis
+Jayne debout
+[arret:3, assis:1, debout:2]
+Kaylee assis
+Jayne debout
+Inara debout
+[arret:4, assis:1, debout:1]
+Kaylee assis
+Jayne dehors
+Inara debout
+[arret:5, assis:0, debout:0]
+Kaylee dehors
+Jayne dehors
+Inara dehors
+
+Tests : tests JUnit 5 fournis, vérification locale distincte à relancer.
+
+Compilation des classes de test : réussie
+Vérification par harnais local (sans JUnit officiel) : Tests: 42 passed=42 failed=0

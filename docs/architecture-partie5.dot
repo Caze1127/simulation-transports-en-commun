@@ -1,0 +1,15 @@
+digraph TEC { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.5", ranksep="0.5"]; node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#40536A", style="rounded,filled", fillcolor="#F4F7FA"]; edge [arrowsize=.8,color="#40536A"];
+ Usager [label="{«interface» Usager|+ nom() : String\l+ monterDans(Transport)\l}"];
+ Passager [label="{«interface» Passager|+ estAssis(), estDebout(), estDehors()\l+ accepterPlaceAssise(), accepterPlaceDebout(), accepterSortie()\l+ nouvelArret(Bus,int)\l}"];
+ Base [label="{«abstract» PassagerAbstrait|- nom : String\l- destination : int\l- etat : EtatPassager\l|+ final monterDans(Transport)\l+ final nouvelArret(Bus,int)\l# destination() : int\l# choixPlaceMontee(Bus) *\l# choixChangerPlace(Bus,int) *\l}",fillcolor="#E4EEFC"];
+ Standard [label="{«final» PassagerStandard|# choixPlaceMontee(Bus)\l# choixChangerPlace(Bus,int)\l}"];
+ Stresse [label="{«final» PassagerStresse|# choixPlaceMontee(Bus)\l# choixChangerPlace(Bus,int)\l}"];
+ Lunatique [label="{«final» PassagerLunatique|# choixPlaceMontee(Bus)\l# choixChangerPlace(Bus,int)\l}"];
+ Autobus [label="{Autobus| - passagers : Passager[]\l- assis, debout : IJauge\l|+ allerArretSuivant()\l}"];
+ Transport [label="{«interface» Transport|+ allerArretSuivant()\l}"];
+ EtatPassager [label="{EtatPassager|+ estAssis()\l+ estDebout()\l+ estExterieur()\l}"];
+ Jauge [label="{JaugeNaturel|+ incrementer()\l+ decrementer()\l}"];
+ Base -> Usager [style=dashed,arrowhead=empty]; Base -> Passager [style=dashed,arrowhead=empty];
+ Standard -> Base [arrowhead=empty]; Stresse -> Base [arrowhead=empty]; Lunatique -> Base [arrowhead=empty];
+ Autobus -> Transport [style=dashed,arrowhead=empty]; Base -> EtatPassager [style=dotted,arrowhead=vee]; Autobus -> Jauge [style=dotted,arrowhead=vee]; Autobus -> Passager [style=dotted,arrowhead=vee];
+ {rank=same; Standard Stresse Lunatique} }

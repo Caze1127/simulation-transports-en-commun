@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=LR, fontsize=11, label="Paquetage tec - Partie 3", labelloc=t];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10];
+  Usager [label="{«interface» Usager|nom()\lmonterDans(Transport)\l}"];
+  Transport [label="{«interface» Transport|allerArretSuivant()\l}"];
+  Passager [label="{«interface» Passager|estDehors()\lestAssis()\lestDebout()\laccepterPlaceAssise()\laccepterPlaceDebout()\laccepterSortie()\lnouvelArret(Bus, int)\l}"];
+  Bus [label="{«interface» Bus|aPlaceAssise()\laPlaceDebout()\ldemanderPlaceAssise(Passager)\ldemanderPlaceDebout(Passager)\ldemanderChangerEnAssis(Passager)\ldemanderChangerEnDebout(Passager)\ldemanderSortie(Passager)\l}"];
+  PassagerStandard [label="{PassagerStandard|-nom: String\l-destination: int\l-etat: EtatPassager\l}"];
+  Autobus [label="{Autobus|-passagers: Passager[]\l-assis: JaugeNaturel\l-debout: JaugeNaturel\l-arret: int\l}"];
+  EtatPassager [label="EtatPassager"];
+  JaugeNaturel [label="JaugeNaturel"];
+  FauxPassager [label="FauxPassager"];
+  FauxBusVide [label="FauxBusVide"];
+  FauxBusPlein [label="FauxBusPlein"];
+  FauxBusAssis [label="FauxBusAssis"];
+  FauxBusDebout [label="FauxBusDebout"];
+  edge [arrowhead=empty, style=dashed];
+  PassagerStandard -> Usager; PassagerStandard -> Passager;
+  Autobus -> Transport; Autobus -> Bus;
+  FauxPassager -> Passager; FauxPassager -> Usager;
+  FauxBusVide -> Bus; FauxBusVide -> Transport;
+  FauxBusPlein -> Bus; FauxBusPlein -> Transport;
+  FauxBusAssis -> Bus; FauxBusAssis -> Transport;
+  FauxBusDebout -> Bus; FauxBusDebout -> Transport;
+  edge [arrowhead=vee, style=solid, label="uses"];
+  PassagerStandard -> EtatPassager;
+  Autobus -> JaugeNaturel;
+  Autobus -> Passager;
+  PassagerStandard -> Bus;
+}

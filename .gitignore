@@ -1,0 +1,23 @@
+
+# Compilation Java et Maven
+target/
+out/
+bin/
+build/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+
+# Fichiers temporaires
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip

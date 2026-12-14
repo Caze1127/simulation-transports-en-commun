@@ -1,0 +1,8 @@
+Vérifications effectuées dans l'environnement de préparation :
+- Compilation javac de toutes les sources principales et classes faussaires : OK.
+- Exécution java Simple : correspond exactement à la sortie attendue dans Simple.java.
+- Compilation de toutes les classes de tests : OK avec des substituts locaux des API d'assertions JUnit.
+- Exécution des 31 méthodes de tests : 31 réussites, 0 échec, avec ces substituts.
+- L'exécution réelle sous JUnit 5/Maven reste à vérifier dans votre environnement (Maven non disponible ici).
+- Javadoc générée : OK, 7 avertissements mineurs sur des commentaires.
+- Bonus Mockito : non traité.

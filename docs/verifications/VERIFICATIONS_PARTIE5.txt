@@ -1,0 +1,8 @@
+Partie 5 : vérifications réalisées
+
+1. javac : compilation des sources principales réussie.
+2. java Simple : exécution réussie.
+3. Compilation de tous les fichiers de test avec des classes de remplacement pour l’API JUnit : réussie.
+4. Exécution locale par réflexion des annotations @Test (incluant les méthodes héritées) : 75 réussites / 0 échecs.
+
+IMPORTANT : le point 4 utilise une imitation locale des assertions JUnit et NON le moteur JUnit 5 officiel. Pour une vérification officielle lancer « mvn test » avec une connexion Maven correctement configurée.

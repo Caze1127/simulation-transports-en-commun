@@ -1,0 +1,23 @@
+digraph TEC {
+ graph [label="Partie 4 - Architecture du paquetage tec",labelloc=t,fontsize=19,rankdir=LR,pad="0.35"];
+ node[shape=record,fontname="DejaVu Sans",fontsize=10]; edge[fontname="DejaVu Sans",fontsize=9];
+ Usager [label="{«interface» Usager|+nom() : String\l+monterDans(Transport) throws UsagerInvalideException\l}"];
+ Transport [label="{«interface» Transport|+allerArretSuivant() throws UsagerInvalideException\l}"];
+ Passager [label="{«package» «interface» Passager|+estDehors(), estAssis(), estDebout()\l+accepterPlaceAssise(), accepterPlaceDebout(), accepterSortie()\l+nouvelArret(Bus, int)\l}"];
+ Bus [label="{«package» «interface» Bus|+aPlaceAssise(), aPlaceDebout()\l+demanderPlaceAssise(Passager), demanderPlaceDebout(Passager)\l+demanderChangerEnAssis(Passager), demanderChangerEnDebout(Passager)\l+demanderSortie(Passager)\l}"];
+ Autobus [label="{Autobus|−assis, −debout : IJauge\l−passagers : Passager[]\l−arret : int\l+Autobus(int,int)\l+Autobus(int)\l}"];
+ PassagerStandard [label="{PassagerStandard|−nom : String\l−destination : int\l−etat : EtatPassager\l+PassagerStandard(String,int)\l+PassagerStandard(int)\l}"];
+ IJauge [label="{«package» «interface» IJauge|+estBleu(), estVert(), estRouge()\l+incrementer(), decrementer(), valeur()\l}"];
+ JaugeNaturel [label="{«package» JaugeNaturel|−vigieMin, vigieMax : long\l−valeur : long\l}"];
+ EtatPassager [label="{«package» EtatPassager|−monEtat : Etat\l}"];
+ Exception [label="{UsagerInvalideException|+quelUsager : Usager\l+quelTransport : Transport\l}"];
+ Autobus -> Transport [arrowhead=empty,style=dashed]; Autobus -> Bus [arrowhead=empty,style=dashed];
+ PassagerStandard -> Usager [arrowhead=empty,style=dashed]; PassagerStandard -> Passager [arrowhead=empty,style=dashed];
+ JaugeNaturel -> IJauge [arrowhead=empty,style=dashed];
+ Autobus -> IJauge [label="2 jauges"];
+ Autobus -> Passager [label="tableau"];
+ PassagerStandard -> EtatPassager [label="etat"];
+ Usager -> Transport [style=dotted,label="monterDans"];
+ Transport -> Exception [style=dotted,label="throws"];
+ Usager -> Exception [style=dotted,label="throws"];
+}

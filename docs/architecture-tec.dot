@@ -1,0 +1,20 @@
+digraph TEC {
+  graph [rankdir=LR, fontname="Arial", bgcolor="white", label="Architecture TEC — Partie 2", labelloc=t, fontsize=20, nodesep=.6, ranksep=1];
+  node [shape=record, style="rounded,filled", fillcolor="#eef4fa", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=10, arrowsize=.75];
+  Usager [label="{«interface» Usager|+ nom(): String\l+ monterDans(Transport): void\l}"];
+  Transport [label="{«interface» Transport|+ allerArretSuivant(): void\l}"];
+  Passager [label="{«interface» Passager (package)|+ nom(): String\l+ estDehors(), estAssis(), estDebout()\l+ accepterSortie(), accepterPlaceAssise(), accepterPlaceDebout()\l+ nouvelArret(Bus, int)\l}"];
+  Bus [label="{«interface» Bus (package)|+ aPlaceAssise(), aPlaceDebout()\l+ demanderPlaceAssise(Passager)\l+ demanderPlaceDebout(Passager)\l+ demanderChangerEnAssis(Passager)\l+ demanderChangerEnDebout(Passager)\l+ demanderSortie(Passager)\l}"];
+  PassagerStandard [fillcolor="#d9eedf", label="{PassagerStandard|nom, destination, etat: EtatPassager\l|+ PassagerStandard(String, int)\l+ monterDans(Transport)\l+ nouvelArret(Bus, int)\l}"];
+  Autobus [fillcolor="#d9eedf",label="{Autobus|assis, debout: JaugeNaturel\lpassagers: List\<Passager\>\larret: int\l|+ Autobus(int, int)\l+ allerArretSuivant()\l}"];
+  EtatPassager [fillcolor="#fff0ce",label="{EtatPassager|Etat: ASSIS / DEBOUT / DEHORS\l|estAssis(), estDebout(), estExterieur(), estInterieur()\l}"];
+  JaugeNaturel [fillcolor="#fff0ce", label="{JaugeNaturel|valeur, vigieMin, vigieMax: long\l|estBleu(), estVert(), estRouge()\lincrementer(), decrementer()\l}"];
+  Usager -> PassagerStandard [arrowhead=empty,style=dashed];
+  Passager -> PassagerStandard [arrowhead=empty,style=dashed];
+  Transport -> Autobus [arrowhead=empty,style=dashed];
+  Bus -> Autobus [arrowhead=empty,style=dashed];
+  PassagerStandard -> EtatPassager [label="état", arrowhead=diamond,dir=back];
+  Autobus -> JaugeNaturel [label="2 jauges", arrowhead=diamond,dir=back];
+  Autobus -> Passager [label="0..*", arrowhead=odiamond,dir=back];
+}
